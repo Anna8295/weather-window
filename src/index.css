@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Weather scene particle/backdrop animations — kept as plain CSS keyframes
+   so falling/drifting motion runs on the compositor, independent of the
+   GSAP-driven opacity tweens in Scene.jsx. */
+
+@keyframes weather-cloud-drift {
+  from {
+    transform: translateX(-20vw);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes weather-rain-fall {
+  from {
+    transform: translateY(-15vh);
+  }
+  to {
+    transform: translateY(115vh);
+  }
+}
+
+@keyframes weather-snow-fall {
+  0% {
+    transform: translate(0, -10vh) rotate(0deg);
+  }
+  25% {
+    transform: translate(var(--sway-a, 12px), 25vh) rotate(90deg);
+  }
+  50% {
+    transform: translate(var(--sway-b, -12px), 55vh) rotate(180deg);
+  }
+  75% {
+    transform: translate(var(--sway-a, 12px), 85vh) rotate(270deg);
+  }
+  100% {
+    transform: translate(0, 115vh) rotate(360deg);
+  }
+}
